@@ -15,9 +15,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Locate preinstalled LLVM
+      - name: Locate LLVM toolchain
         run: |
-          LLVM_PREFIX="$(brew --prefix llvm@18)"
+          if brew list --versions llvm@18 >/dev/null 2>&1; then
+            LLVM_PREFIX="$(brew --prefix llvm@18)"
+          elif brew list --versions llvm >/dev/null 2>&1; then
+            LLVM_PREFIX="$(brew --prefix llvm)"
+          else
+            brew install llvm
+            LLVM_PREFIX="$(brew --prefix llvm)"
+          fi
           test -x "$LLVM_PREFIX/bin/clang++"
           test -x "$LLVM_PREFIX/bin/ld64.lld"
           echo "LLVM_PREFIX=$LLVM_PREFIX" >> "$GITHUB_ENV"
