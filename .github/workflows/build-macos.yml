@@ -15,27 +15,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Locate LLVM toolchain
+      - name: Locate Apple toolchain
         run: |
-          if brew list --versions llvm@18 >/dev/null 2>&1; then
-            LLVM_PREFIX="$(brew --prefix llvm@18)"
-          elif brew list --versions llvm >/dev/null 2>&1; then
-            LLVM_PREFIX="$(brew --prefix llvm)"
-          else
-            brew install llvm
-            LLVM_PREFIX="$(brew --prefix llvm)"
-          fi
-          test -x "$LLVM_PREFIX/bin/clang++"
-          test -x "$LLVM_PREFIX/bin/ld64.lld"
-          echo "LLVM_PREFIX=$LLVM_PREFIX" >> "$GITHUB_ENV"
+          CXX_PATH="$(xcrun --sdk iphoneos --find clang++)"
+          LD_PATH="$(xcrun --sdk iphoneos --find ld)"
+          test -x "$CXX_PATH"
+          test -x "$LD_PATH"
+          echo "CXX_PATH=$CXX_PATH" >> "$GITHUB_ENV"
+          echo "LD_PATH=$LD_PATH" >> "$GITHUB_ENV"
 
       - name: Build
         run: |
           SDK_PATH="$(xcrun --sdk iphoneos --show-sdk-path)"
           python3 tools/build.py \
             --sdk "$SDK_PATH" \
-            --cxx "$LLVM_PREFIX/bin/clang++" \
-            --linker "$LLVM_PREFIX/bin/ld64.lld"
+            --cxx "$CXX_PATH" \
+            --linker "$LD_PATH"
 
       - name: Validate artifact
         run: |
