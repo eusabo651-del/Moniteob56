@@ -12,6 +12,18 @@ TIPA. Only a loaded arm64 image with UUID
 keeps game features inactive and is shown in INFO. Do not replace that check
 with a different UUID without mapping its binary first.
 
+## 🛡️ Anti-Detection System
+
+This build includes a **comprehensive anti-detection system** to avoid anti-cheat detection:
+
+- **Anti-Jailbreak Detection Bypass**: Hides jailbreak files and apps
+- **Memory Protection**: Prevents memory scanning and dumps
+- **Anti-Debug**: Blocks debuggers and dynamic instrumentation (Frida, LLDB, etc.)
+- **Signature Hiding**: Obfuscates code signatures and patterns
+
+**Quick Start:** See [`ANTIDETECTION_QUICKSTART.md`](ANTIDETECTION_QUICKSTART.md) for setup.  
+**Full Documentation:** See [`AntiDetection/README.md`](AntiDetection/README.md) for details.
+
 ## Changes
 
 - 38 methods and four fields mapped from the supplied OB56 metadata and binary.
