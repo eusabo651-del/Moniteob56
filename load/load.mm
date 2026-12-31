@@ -9,9 +9,7 @@
 #import "../Obfuscate.h"
 #include "../RequireESP/Runtime.h"
 #include "../PanelIdentity.h"
-#if defined(ENABLE_ANTIDETECTION)
 #include "../AntiDetection/AntiDetectionMaster.h"
-#endif
 static const void *kAllowTouchKey=&kAllowTouchKey;
 static Class customViewClass,handlerClass;
 static id __g_handler;
@@ -71,7 +69,6 @@ static void StartOfflineOverlay() {
     if (__ctx) { __sub_VjQZKjgZ(); }
 }
 __attribute__((constructor)) static void StartOfflinePanel() {
-#if defined(ENABLE_ANTIDETECTION)
     // INICIALIZA SISTEMA ANTI-DETECÇÃO PRIMEIRO
     AntiDetectionMaster::InitializeAllProtections(AntiDetectionMaster::PROTECTION_AGGRESSIVE);
     
@@ -80,7 +77,6 @@ __attribute__((constructor)) static void StartOfflinePanel() {
         NSLog(@"[Security] Threat detected: %s", threatType);
         // Pode adicionar ações customizadas aqui
     });
-#endif
     
     dispatch_async(dispatch_get_main_queue(), ^{
         customViewClass=objc_allocateClassPair(UIView.class,"FF5656OverlayView",0);

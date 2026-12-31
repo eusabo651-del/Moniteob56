@@ -6,6 +6,9 @@ ROOT=Path(__file__).resolve().parents[1]
 SOURCES=['Esp_Full.mm','menu.mm','AppLanguage.cpp','AppLanguage.mm',
          'load/load.mm','load/imguiload.mm','load/StreamerModeProtect.mm',
          'RequireESP/AddressResolver.mm','RequireESP/Runtime.mm','PanelIdentity.cpp','PanelChannel.mm',
+         'AntiDetection/JailbreakDetection.mm','AntiDetection/MemoryProtection.mm',
+         'AntiDetection/AntiDebug.mm','AntiDetection/SignatureHiding.mm',
+         'AntiDetection/AntiDetectionMaster.mm',
          'LIB/IMGUI/imgui.cpp','LIB/IMGUI/imgui_draw.cpp','LIB/IMGUI/imgui_tables.cpp',
          'LIB/IMGUI/imgui_widgets.cpp','LIB/IMGUI/imgui_impl_metal.mm']
 def main():
